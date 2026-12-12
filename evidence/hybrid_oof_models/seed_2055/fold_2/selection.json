@@ -1,0 +1,24 @@
+{
+  "model": "QA_concat",
+  "mode": "residual",
+  "feature": "quantum_pls_residual12_residual_z_concat",
+  "backend": "logistic",
+  "params": {
+    "regularization": 0.01
+  },
+  "scale": 0.5,
+  "job": {
+    "family": "pharm2d",
+    "budget": 2048,
+    "name": "pharm2d_2048"
+  },
+  "baseline": "teacher",
+  "fold_AP": [
+    0.6873703682795361,
+    0.2591165275947885,
+    0.504916929209105
+  ],
+  "inner_AP": 0.48380127502780984,
+  "inner_log_loss": 0.02159017780735023,
+  "inner_delta_AP": 0.07810069187868429
+}
