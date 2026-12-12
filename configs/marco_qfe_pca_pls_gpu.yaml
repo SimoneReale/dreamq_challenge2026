@@ -1,0 +1,26 @@
+extends: marco_qfe.yaml
+artifact_dir: artifacts/marco_qfe/pca_pls_gpu
+threads: 4
+marco:
+  # 10 family/budget jobs. Each bank includes its full width as well as 64/128.
+  input_budgets: [64, 128, null]
+  quantum_device: cuda:0
+  xgboost_device: cuda:0
+  quantum_block_size: 512
+  compressed_checkpoints: true
+  export_all_oof: false
+  features:
+    - pca12_scores
+    - pls_y12_scores
+    - pls_residual12_scores
+    - quantum_pca12_fixed_z_concat
+    - quantum_pls_y12_fixed_z_concat
+    - quantum_pls_residual12_fixed_z_concat
+    - quantum_pca12_residual_z_concat
+    - quantum_pls_y12_residual_z_concat
+    - quantum_pls_residual12_residual_z_concat
+  correction_scales: [0.0, 0.05, 0.1, 0.25, 0.5, 1.0]
+  alignment_sampling: active_hard_random
+  alignment_samples: 256
+  # CKA is unweighted on this enriched sample, not a population-weighted CKA.
+  feature_seed_stability: false

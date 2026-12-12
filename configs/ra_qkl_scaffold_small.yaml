@@ -1,0 +1,4 @@
+extends: ra_qkl_real_small.yaml
+artifact_dir: artifacts/ra_qkl/scaffold_small
+cv:
+  strategies: [scaffold]

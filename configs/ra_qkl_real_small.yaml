@@ -1,0 +1,14 @@
+extends: ra_qkl_smoke.yaml
+artifact_dir: artifacts/ra_qkl/real_small
+ra_qkl:
+  synthetic: false
+  max_samples: 240
+  max_inner_samples: 128
+  max_meta_samples: 128
+  landmarks: 8
+  qubits: 4
+  layers: 2
+  alignment_steps: 4
+  bilevel_steps: 4
+  inner_steps: 5
+  refit_steps: 30

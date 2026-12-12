@@ -1,0 +1,13 @@
+extends: marco_qfe_smoke.yaml
+artifact_dir: artifacts/marco_qfe/real_smoke
+features:
+  morgan_bits: 2048
+cv:
+  strategies: [stratified, scaffold]
+marco:
+  synthetic: false
+  max_samples: 240
+  families: [rdkit, pharm2d, morgan]
+  input_budgets: [64]
+  pharm2d_bits: 2048
+  refit_strategy: scaffold

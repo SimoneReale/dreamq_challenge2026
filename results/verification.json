@@ -1,0 +1,15 @@
+{
+  "state": "passed",
+  "device": "cpu",
+  "rows": 300,
+  "unique_ids": 300,
+  "selected": 30,
+  "binding_ones": 13,
+  "score_max_absolute_error": 3.552713678800501e-15,
+  "ablated_score_max_absolute_error": 0.0,
+  "final_score_max_absolute_error": 8.326672684688674e-17,
+  "tolerance": 1e-08,
+  "top30_order_matches": true,
+  "model_sha256": "aaf4247698faa0947dc739d6fd3a3f2d032631e765ee9af8187616a6b6f9c88f",
+  "scope": "inference from frozen checkpoint, not end-to-end retraining"
+}

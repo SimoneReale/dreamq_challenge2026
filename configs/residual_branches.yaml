@@ -1,0 +1,32 @@
+extends: marco_pqk37.yaml
+artifact_dir: artifacts/residual_branches
+threads: 2
+seed: 2055
+cv:
+  strategies: [scaffold, stratified]
+  folds: 3
+  inner_folds: 3
+  repetitions: 1
+marco:
+  seeds: [2055, 2056, 2057, 2058, 2059]
+  families: [pharm2d]
+  input_budgets: [2048]
+  features: [quantum_pls_residual12_residual_z_concat]
+  modes: [residual]
+  quantum_block_size: 128
+  diagnostic_samples: 64
+  permutations: 0
+  feature_seed_stability: false
+  refit_final: false
+focused:
+  minimum_free_gib: 3.0
+branches:
+  kinds: [atom_pair, morgan3]
+  bits: 4096
+  include_chirality: true
+  regularization: [0.01, 0.1, 1.0]
+  scales: [0.0, 0.05, 0.1, 0.25]
+  normalization: log1p_l2_then_training_variance
+  minimum_free_gib: 3.0
+  minimum_ram_gib: 6.0
+  top_k: [10, 30, 50, 100]

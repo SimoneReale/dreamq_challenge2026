@@ -1,0 +1,27 @@
+{
+  "state": "passed",
+  "members": [
+    {
+      "seed": 2055,
+      "max_logit_error": 0.0
+    },
+    {
+      "seed": 2056,
+      "max_logit_error": 0.0
+    },
+    {
+      "seed": 2057,
+      "max_logit_error": 0.0
+    },
+    {
+      "seed": 2058,
+      "max_logit_error": 0.0
+    },
+    {
+      "seed": 2059,
+      "max_logit_error": 0.0
+    }
+  ],
+  "scope": "C10 and ErG refit from labeled data, using previously fitted hybrid baseline checkpoints; not full from-scratch training",
+  "tolerance": 1e-07
+}

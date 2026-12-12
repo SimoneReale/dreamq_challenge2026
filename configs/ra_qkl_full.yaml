@@ -1,0 +1,15 @@
+extends: ra_qkl_default.yaml
+artifact_dir: artifacts/ra_qkl/full
+cv:
+  strategies: [stratified, scaffold]
+  bootstrap_samples: 1000
+ra_qkl:
+  meta_splits: 3
+  landmarks: 64
+  max_inner_samples: null
+  max_meta_samples: null
+  alignment_steps: 100
+  bilevel_steps: 100
+  inner_steps: 20
+  refit_steps: 200
+  bootstrap_samples: 1000

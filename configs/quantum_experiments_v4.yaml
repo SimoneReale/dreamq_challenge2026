@@ -1,0 +1,54 @@
+extends: quantum_experiments_v2.yaml
+artifact_dir: artifacts/quantum_experiments_v4_single
+quantum_experiments:
+  experiment_version: v4_overnight
+  selection_guard: {max_AP_drop: 0.01, max_hits10_drop: 0.25}
+  encoding_v3: {max_qubits: 12, block_size: 128, phase_strength: 1.0}
+  seeds: [2040, 2041, 2042, 2043, 2044]
+  compress_predictions: true
+  minimum_free_gb: 2
+  # Pooled intervals remain diagnostic. Main comparisons use within-fold metrics.
+  bootstrap_samples: 200
+  overnight_v4:
+    max_qubits: 12
+    block_size: 128
+    alignment_points: 64
+    steps: 30
+    learning_rate: 0.05
+    parameter_bound: 0.3
+    shrinkage: 0.01
+  models: [teacher, residual_rbf, full_input_lr, angle_coordinates,
+           residual_amplitude_control, residual_nystrom_rbf,
+           residual_weak_local_000, residual_weak_zz_000,
+           residual_weak_local_003, residual_weak_zz_003,
+           residual_weak_local_010, residual_weak_zz_010,
+           residual_weak_local_030, residual_weak_zz_030,
+           residual_projected_amp, residual_projected_local, residual_projected_zz,
+           residual_mix_local, residual_mix_zz,
+           residual_median_rbf_wide, residual_median_rbf_median, residual_median_rbf_narrow,
+           residual_laplacian, residual_mix_rbf,
+           residual_learned_metric, residual_learned_local, residual_learned_zz,
+           residual_learned_projected_metric, residual_learned_projected_local, residual_learned_projected_zz]
+  reranking:
+    bases: [teacher]
+    components: [angle_coordinates, residual_amplitude_control]
+  selectors:
+    select_classical_small: [residual_amplitude_control, teacher,
+                            residual_median_rbf_median, residual_learned_metric]
+    select_weak_local: [residual_amplitude_control, teacher,
+                       residual_weak_local_003, residual_weak_local_010, residual_weak_local_030]
+    select_weak_zz: [residual_amplitude_control, teacher,
+                    residual_weak_zz_003, residual_weak_zz_010, residual_weak_zz_030]
+    select_learned_control: [residual_amplitude_control, teacher,
+                            residual_learned_metric, residual_learned_projected_metric]
+    select_learned_zz: [residual_amplitude_control, teacher,
+                       residual_learned_zz, residual_learned_projected_zz]
+  selector_rules:
+    select_classical_small: &stability
+      reference: residual_amplitude_control
+      minimum_delta_AP: 0.002
+      positive_fold_fraction: 0.6666666666666666
+    select_weak_local: *stability
+    select_weak_zz: *stability
+    select_learned_control: *stability
+    select_learned_zz: *stability

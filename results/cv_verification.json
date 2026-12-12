@@ -1,0 +1,7 @@
+{
+  "state": "passed",
+  "folds": 30,
+  "model_fold_rows": 180,
+  "max_metric_error": 0.0,
+  "check": "group separation, IDs, labels and metrics from saved OOF predictions; no retraining"
+}

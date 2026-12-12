@@ -1,0 +1,22 @@
+extends: residual_branches.yaml
+artifact_dir: artifacts/pgk2_v2
+seed: 2055
+threads: 2
+v2:
+  device: cuda:0
+  baseline_source: artifacts/residual_branches
+  provided_pickle: embeddings/embeddings_updated_10092026.pkl
+  provided_structure_policy: missing
+  vocabulary: 20000
+  prune_completed_transform_cache: true
+  graph_nodes: 256
+  graph_pool: 256
+  transductive: false
+  graph_parameters: {k: 12, candidates: 64, restart: 0.2, tolerance: 1.0e-9, iterations: 200}
+  frozen_chemeleon: null
+  conformers_enabled: false
+  geometry: null
+  target_scores: null
+  pilot_minutes: 20
+  experiment_hours: 10
+  deployment_candidates: [current_ap_fixed, current_qfe12, profiles_qfe, ap_pls8_qfe, torsion_pls8_qfe]

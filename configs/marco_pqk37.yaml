@@ -1,0 +1,9 @@
+extends: marco_pqk31.yaml
+artifact_dir: artifacts/marco_pqk37
+pqk37:
+  max_atoms: 37
+  C: [0.001, 0.01, 0.1, 0.5, 1.0, 2.0, 4.0, 6.0, 8.5, 10.75, 14.0, 20, 50, 100]
+  gamma: [0.001, 0.005, 0.007, 0.01, 0.02, 0.03, 0.04, 0.05, 0.1, 0.5, 1.0]
+  residual_epsilon: 0.01
+  residual_scales: [0.0, 0.05, 0.1, 0.25, 0.5, 1.0]
+  minimum_disk_gib: 1.0

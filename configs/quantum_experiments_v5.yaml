@@ -1,0 +1,56 @@
+extends: quantum_experiments_v4.yaml
+artifact_dir: artifacts/quantum_experiments_v5
+threads: 2
+performance_v5:
+  seeds: [2045, 2046, 2047, 2048, 2049]
+  stack_folds: 2
+  residual_reference_folds: 2
+  max_hours: 24
+  minimum_free_gb: 3
+  max_samples: null
+  stack_shrinkage: 0.02
+  teacher_calibration_folds: 3
+  top_k: [10, 50, 100]
+  gates: [0.0, 0.25, 0.5, 1.0]
+  selection:
+    minimum_delta_AP: 0.001
+    positive_fold_fraction: 0.6666666666666666
+    max_hits10_drop: 0.25
+    max_hits100_drop: 0.3333333333333333
+  embedding:
+    input: embeddings/embedding.pkl
+    trusted_sha256: 08e04739dedfb8827d527c7f8e9ee824568d1ff8d9e50c0b1d9c1737d29506c7
+  experts:
+    - {name: teacher, kind: teacher, view: morgan}
+    - {name: morgan_lr_01, kind: logistic_l2, view: morgan, options: {C: 0.1, scale: false}}
+    - {name: morgan_angle_lr_1, kind: logistic_l2, view: morgan, options: {C: 1.0, angle: true}}
+    - {name: morgan3_lr, kind: logistic_l2, view: morgan3, options: {C: 0.1, scale: false}}
+    - {name: clamp_lr_001, kind: logistic_l2, view: clamp, options: {C: 0.01}}
+    - {name: clamp_lr_01, kind: logistic_l2, view: clamp, options: {C: 0.1}}
+    - {name: clamp_lr_1, kind: logistic_l2, view: clamp, options: {C: 1.0}}
+    - {name: maccs_lr, kind: logistic_l2, view: maccs, options: {C: 0.1, scale: false}}
+    - {name: rdkit_extra, kind: extra_trees, view: rdkit, options: {n_estimators: 300, min_samples_leaf: 5, max_features: 0.7}}
+    - {name: rdkit_lgbm, kind: lightgbm, view: rdkit, options: {n_estimators: 220, num_leaves: 7, min_child_samples: 25, learning_rate: 0.035, reg_lambda: 10.0}}
+    - {name: fusion_lgbm, kind: lightgbm, view: fusion, options: {n_estimators: 220, num_leaves: 7, min_child_samples: 25, learning_rate: 0.035, reg_lambda: 10.0}}
+    - {name: rdkit_xgb, kind: xgboost, view: rdkit, options: {n_estimators: 220, max_depth: 2, learning_rate: 0.035, reg_lambda: 10.0}}
+  banks:
+    morgan:
+      view: morgan
+      input: {compression: svd, components: 16, max_dense_mb: 512}
+      kinds: [amplitude, local_030, zz_030, rbf]
+      kernel_landmarks: 64
+      C_candidates: [0.1, 1.0, 10.0]
+    clamp:
+      view: clamp
+      input: {compression: pca, components: 8, max_dense_mb: 512}
+      kinds: [projected_amplitude, projected_local_030, projected_zz_030]
+      kernel_landmarks: 64
+      C_candidates: [0.1, 1.0, 10.0]
+    fusion:
+      view: fusion
+      input: {compression: pca, components: 16, max_dense_mb: 512}
+      kinds: [reupload_product, reupload_zz, rbf]
+      reupload_qubits: 6
+      reupload_layers: 2
+      kernel_landmarks: 64
+      C_candidates: [0.1, 1.0, 10.0]

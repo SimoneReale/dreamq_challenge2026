@@ -1,0 +1,7 @@
+extends: quantum_experiments.yaml
+artifact_dir: artifacts/quantum_experiments_rdkit
+quantum_experiments:
+  input:
+    kind: compact
+    compression: none
+    components: 8

@@ -1,0 +1,12 @@
+{
+  "files": {
+    "model.joblib": "aaf4247698faa0947dc739d6fd3a3f2d032631e765ee9af8187616a6b6f9c88f",
+    "leaderboard_all_300.csv": "699d82e792019c4d7eac1960b1cca5de67e6d44448caa08df4554e52d7fd207e",
+    "ranked_all_300.csv": "5954da3bc8ff765f7499830fb758cc2b09ecf9f9737c6a893337d53cb8e0eb9a",
+    "submission_top30.txt": "f675deb6fc2ee3eae8925ad58e7cbb70e1705738b2501f3e8c16fc72a744e21c",
+    "comparison_with_first_submission.json": "cae0eb7d2637adec9a42cd6ebd11aaff621609c28e8873ad2ed8ef333958fe77",
+    "quantum_ablation.json": "70f8512baeb28b1adc005b1b535014c37a723b147d4d5cdc7acddcf40a67d7ad",
+    "selection.json": "ef53edd95dadcbf376f0bca95ea35be2045fc4b36478c6b2d6647c70cd023708",
+    "METHOD.md": "d946b85f4fc155d1b4749185ae96c7d824631a53e1855fe8a2b0a4532864ea53"
+  }
+}

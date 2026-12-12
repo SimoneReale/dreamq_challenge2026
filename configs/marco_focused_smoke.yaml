@@ -1,0 +1,23 @@
+extends: marco_focused.yaml
+artifact_dir: artifacts/marco_qfe/focused_pls12_smoke
+features:
+  morgan_bits: 64
+cv:
+  strategies: [stratified]
+  folds: 2
+  inner_folds: 2
+marco:
+  synthetic: true
+  families: [morgan]
+  input_budgets: [64]
+  seeds: [2035]
+  correction_scales: [0.0, 0.25]
+  diagnostic_samples: 8
+  bootstrap_samples: 5
+  teacher:
+    teacher_folds: 2
+    calibration_folds: 2
+  backends:
+    logistic: [{regularization: 0.01}]
+    ridge: [{alpha: 10.0}]
+  refit_strategy: stratified

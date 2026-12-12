@@ -1,0 +1,4 @@
+extends: ra_qkl_improved.yaml
+artifact_dir: artifacts/ra_qkl/classical_v2
+ra_qkl:
+  models: [M0, M1]

@@ -1,0 +1,35 @@
+extends: marco_qfe.yaml
+artifact_dir: artifacts/marco_qfe/smoke
+features:
+  morgan_bits: 64
+cv:
+  strategies: [stratified]
+  folds: 2
+  inner_folds: 2
+marco:
+  synthetic: true
+  seeds: [2035]
+  families: [extended, pharm2d, morgan]
+  input_budgets: [16]
+  pharm2d_bits: 64
+  alignment_samples: 12
+  alignment_scales: [[1.0, 1.0], [0.5, 1.0]]
+  diagnostic_samples: 16
+  permutations: 3
+  shots: [256]
+  feature_seed_stability: true
+  correction_scales: [0.0, 0.5, 1.0]
+  bootstrap_samples: 20
+  teacher:
+    teacher_C: 1.0
+    teacher_folds: 2
+    calibration_folds: 2
+    calibration_strategy: sigmoid
+    calibration_C: 1000.0
+  backends:
+    logistic: [{regularization: 0.01}]
+    ridge: [{alpha: 1.0}]
+    xgboost: [{n_estimators: 5, max_depth: 2, learning_rate: 0.1, min_child_weight: 1.0}]
+    lightgbm: [{n_estimators: 5, num_leaves: 3, min_child_samples: 2, learning_rate: 0.1}]
+  refit_final: true
+  refit_strategy: stratified

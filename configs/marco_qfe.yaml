@@ -1,0 +1,48 @@
+extends: default.yaml
+artifact_dir: artifacts/marco_qfe/full
+threads: 2
+seed: 2035
+cv:
+  strategies: [stratified, scaffold]
+  folds: 3
+  repetitions: 1
+  inner_folds: 3
+marco:
+  synthetic: false
+  max_samples: null
+  resume: true
+  seeds: [2035, 2036]
+  families: [rdkit, extended, pharm2d, morgan]
+  input_budgets: [64, 128, 256, 512, 2048, null]
+  pharm2d_bits: 2048
+  features: [raw, pca8, quantum_fixed_z, quantum_fixed_rich, quantum_residual_z, quantum_residual_rich]
+  modes: [residual, standalone]
+  correction_scales: [0.0, 0.25, 0.5, 1.0]
+  alignment_scales: [[1.0, 1.0], [0.5, 1.0], [2.0, 1.0], [1.0, 0.5], [1.0, 2.0]]
+  alignment_samples: 64
+  alignment_penalty: 0.0001
+  quantum_block_size: 64
+  diagnostic_samples: 128
+  permutations: 20
+  shots: [256, 1024, 4096]
+  perturbation: 0.01
+  feature_seed_stability: true
+  bootstrap_samples: 500
+  top_k: [10, 30, 50, 100]
+  refit_final: true
+  refit_strategy: scaffold
+  teacher:
+    teacher_C: 1.0
+    teacher_folds: 3
+    calibration_folds: 3
+    calibration_strategy: sigmoid
+    calibration_C: 1000.0
+  backends:
+    logistic: [{regularization: 0.001}, {regularization: 0.01}]
+    ridge: [{alpha: 1.0}, {alpha: 10.0}]
+    xgboost:
+      - {n_estimators: 100, max_depth: 2, learning_rate: 0.03, reg_lambda: 10.0}
+      - {n_estimators: 200, max_depth: 3, learning_rate: 0.03, reg_lambda: 10.0}
+    lightgbm:
+      - {n_estimators: 100, num_leaves: 7, learning_rate: 0.03, reg_lambda: 10.0}
+      - {n_estimators: 200, num_leaves: 15, learning_rate: 0.03, reg_lambda: 10.0}

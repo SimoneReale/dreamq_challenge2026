@@ -1,0 +1,52 @@
+extends: default.yaml
+artifact_dir: artifacts/ra_qkl/moderate
+cache_dir: cache
+seed: 2035
+threads: 2
+cv:
+  strategies: [stratified]
+  folds: 3
+  repetitions: 1
+  inner_folds: 3
+  bootstrap_samples: 200
+ra_qkl:
+  models: [M0, M1, M2, M3, M4, M5, M6]
+  synthetic: false
+  max_samples: null
+  device: cpu
+  teacher_C: 1.0
+  teacher_folds: 3
+  calibration_folds: 3
+  calibration_strategy: sigmoid
+  calibration_C: 1000.0
+  meta_splits: 2
+  landmarks: 32
+  max_inner_samples: 512
+  max_meta_samples: 512
+  qubits: 8
+  layers: 2
+  entanglement: ring
+  zz_observables: true
+  gamma: 0.1
+  quantum_block_size: 64
+  prediction_block_size: 256
+  alignment_steps: 30
+  alignment_batch_size: 64
+  alignment_lr: 0.01
+  redundancy_weight: 0.0
+  theta_regularization: 0.01
+  bilevel_steps: 30
+  bilevel_lr: 0.005
+  inner_steps: 15
+  inner_lr: 0.1
+  refit_steps: 100
+  alpha_regularization: 0.1
+  class_weight: none
+  ranking_weight: 0.0
+  gradient_clip: 1.0
+  patience: 8
+  min_delta: 0.000001
+  scheduler_factor: 0.5
+  scheduler_patience: 3
+  top_k: [10, 50, 100]
+  bootstrap_samples: 200

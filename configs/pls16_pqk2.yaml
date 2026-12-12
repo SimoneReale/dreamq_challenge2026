@@ -1,0 +1,6 @@
+extends: marco_pqk37.yaml
+artifact_dir: artifacts/pls16_pqk2
+previous_output: artifacts/marco_pqk37
+minimum_disk_gib: 0.4
+marco:
+  quantum_block_size: 16

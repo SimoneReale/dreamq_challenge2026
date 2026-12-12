@@ -1,0 +1,16 @@
+extends: quantum_experiments.yaml
+artifact_dir: artifacts/quantum_experiments_v2_single
+quantum_experiments:
+  score_protocol: raw_v2
+  normalization_folds: 2
+  kernel_landmarks: 64
+  ranking_pairs: 4096
+  models: [teacher, residual_rbf, input_lr, input_rbf, full_input_lr, full_input_rbf,
+           nystrom_rbf, quantum_fidelity, product_fidelity, rbf_rank, quantum_rank,
+           product_rank, residual_nystrom_rbf, residual_quantum_fidelity]
+  reranking:
+    bases: [teacher, residual_rbf]
+    components: [nystrom_rbf, quantum_fidelity, rbf_rank, quantum_rank,
+                 residual_nystrom_rbf, residual_quantum_fidelity]
+  portfolio:
+    enabled: false

@@ -1,0 +1,32 @@
+extends: quantum_experiments_v2.yaml
+artifact_dir: artifacts/quantum_experiments_v3_single
+quantum_experiments:
+  experiment_version: v3
+  # Optimize the declared screening budget while rejecting large training-OOF
+  # losses in AP/early hits. This never guarantees outer-test noninferiority.
+  selection_guard: {max_AP_drop: 0.01, max_hits10_drop: 0.25}
+  encoding_v3: {max_qubits: 12, block_size: 128, phase_strength: 1.0}
+  models: [teacher, residual_rbf, full_input_lr, nystrom_rbf, residual_nystrom_rbf,
+           linear_coordinates, angle_coordinates, coordinate_rbf, amplitude_control,
+           local_phase, quantum_phase, residual_coordinate_rbf,
+           residual_amplitude_control, residual_local_phase, residual_quantum_phase]
+  reranking:
+    bases: [teacher, residual_rbf]
+    components: [nystrom_rbf, coordinate_rbf, quantum_phase, residual_quantum_phase]
+  selectors:
+    select_classical: [teacher, residual_rbf, residual_nystrom_rbf, residual_coordinate_rbf,
+                      full_input_lr, linear_coordinates, angle_coordinates, coordinate_rbf,
+                      amplitude_control, residual_amplitude_control,
+                      rerank_teacher__nystrom_rbf, rerank_teacher__coordinate_rbf,
+                      rerank_residual_rbf__nystrom_rbf, rerank_residual_rbf__coordinate_rbf]
+    select_quantum: [teacher, quantum_phase, residual_quantum_phase,
+                    rerank_teacher__quantum_phase, rerank_residual_rbf__quantum_phase,
+                    rerank_teacher__residual_quantum_phase, rerank_residual_rbf__residual_quantum_phase]
+    select_all: [teacher, residual_rbf, residual_nystrom_rbf, residual_coordinate_rbf,
+                 full_input_lr, linear_coordinates, angle_coordinates, coordinate_rbf,
+                 amplitude_control, residual_amplitude_control, local_phase, residual_local_phase,
+                 quantum_phase, residual_quantum_phase,
+                 rerank_teacher__nystrom_rbf, rerank_teacher__coordinate_rbf,
+                 rerank_residual_rbf__nystrom_rbf, rerank_residual_rbf__coordinate_rbf,
+                 rerank_teacher__quantum_phase, rerank_residual_rbf__quantum_phase,
+                 rerank_teacher__residual_quantum_phase, rerank_residual_rbf__residual_quantum_phase]

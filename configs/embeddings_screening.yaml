@@ -1,0 +1,32 @@
+extends: comparison.yaml
+# One existing repetition, not a new split. This is exploratory screening.
+embeddings:
+  stage: screening
+  input: embeddings/embedding.pkl
+  # Provenance confirmed by the user for this exact local collaborator file.
+  # A replacement file/ZIP requires its own independently confirmed hash.
+  trusted_sha256: 08e04739dedfb8827d527c7f8e9ee824568d1ff8d9e50c0b1d9c1737d29506c7
+  missing_policy: error
+  max_uncompressed_mb: 2048
+  reuse_original_folds: true
+  outer_repetitions: [0]
+  enabled: [M0, M14, ECFP4_LR, ECFP4_SVM, FCFP4_LR, FCFP4_SVM,
+    CLAMP_LR, CLAMP_SVM, PMATCH_LR, PMATCH_SVM, USRCAT_LR, USRCAT_SVM,
+    SPECTRAL_LR, SPECTRAL_SVM, ELECTRO_LR, ELECTRO_SVM, Descriptors_030_LR,
+    ECFP4_FCFP4_LR, ECFP4_FCFP4_SVM, K1, K2, K3, K4, LF]
+  C: [0.1]
+  positive_weight: [10]
+  gamma_factors: [1.0]
+  alphas: [0.25, 0.5, 0.75]
+  triple_weights: [[0.5, 0.25, 0.25], [0.25, 0.5, 0.25], [0.25, 0.25, 0.5]]
+  late_candidates: [ECFP4_LR, FCFP4_LR, CLAMP_LR, PMATCH_LR, USRCAT_LR,
+    SPECTRAL_LR, ELECTRO_LR, ECFP4_FCFP4_SVM, K1, K2, K3]
+  late_alphas: [0.0, 0.25, 0.5, 0.75, 1.0]
+  kernel_cache_mb: 2048
+  kernel_memory_mb: 2048
+  batch_size: 128
+  max_candidates: 36
+# Original CV settings and baseline grids are inherited unchanged.
+# Fewer bootstrap replicates are explicit for exploration; full restores 1000.
+cv:
+  bootstrap_samples: 200

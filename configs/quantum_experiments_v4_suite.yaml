@@ -1,0 +1,15 @@
+base_config: quantum_experiments_v4.yaml
+output_dir: artifacts/quantum_experiments_v4
+embedding:
+  input: embeddings/embedding.pkl
+  trusted_sha256: 08e04739dedfb8827d527c7f8e9ee824568d1ff8d9e50c0b1d9c1737d29506c7
+jobs:
+  - name: morgan_svd16_l64
+    input: {kind: morgan, compression: svd, components: 16}
+  - name: morgan_svd16_l128
+    input: {kind: morgan, compression: svd, components: 16}
+    settings: {kernel_landmarks: 128}
+  - name: morgan_full_l64
+    input: {kind: morgan, compression: none, components: 2048}
+  - name: clamp_pca8_l64
+    input: {kind: clamp, compression: pca, components: 8}

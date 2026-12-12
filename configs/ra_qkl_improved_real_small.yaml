@@ -1,0 +1,17 @@
+extends: ra_qkl_improved_smoke.yaml
+artifact_dir: artifacts/ra_qkl/real_small_v2
+cv:
+  strategies: [stratified, scaffold]
+ra_qkl:
+  synthetic: false
+  max_samples: 240
+  landmarks: 8
+  qubits: 4
+  layers: 2
+  gamma_candidates: [0.03, 0.1, 0.3]
+  alignment_steps: 5
+  bilevel_steps: 8
+  bilevel_min_steps: 5
+  patience: 5
+  inner_steps: 6
+  refit_steps: 15

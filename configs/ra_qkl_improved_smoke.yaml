@@ -1,0 +1,25 @@
+extends: ra_qkl_improved.yaml
+artifact_dir: artifacts/ra_qkl/smoke_v2
+threads: 1
+cv:
+  strategies: [stratified]
+  folds: 2
+  inner_folds: 2
+ra_qkl:
+  synthetic: true
+  teacher_folds: 2
+  calibration_folds: 2
+  meta_splits: 1
+  landmarks: 4
+  qubits: 3
+  layers: 1
+  gamma_candidates: [0.1]
+  alpha_regularization_candidates: [0.001, 0.01]
+  alignment_steps: 3
+  alignment_batch_size: 8
+  bilevel_steps: 3
+  bilevel_min_steps: 0
+  inner_steps: 4
+  refit_steps: 8
+  patience: 3
+  bootstrap_samples: 10

@@ -1,0 +1,49 @@
+# New exploratory protocol motivated by earlier outer-test results.
+extends: ra_qkl_improved.yaml
+artifact_dir: artifacts/quantum_experiments
+threads: 2
+cv:
+  strategies: [stratified, scaffold]
+  folds: 3
+  inner_folds: 3
+  repetitions: 1
+quantum_experiments:
+  seeds: [2035, 2036, 2037, 2038, 2039]
+  synthetic: false
+  max_samples: null
+  primary_k: 100
+  top_k: [10, 50, 100]
+  bootstrap_samples: 1000
+  C_candidates: [0.1, 1.0, 10.0]
+  input:
+    kind: clamp
+    compression: pca
+    components: 8
+    input: embeddings/embedding.pkl
+    trusted_sha256: 08e04739dedfb8827d527c7f8e9ee824568d1ff8d9e50c0b1d9c1737d29506c7
+    max_dense_mb: 1024
+  teacher:
+    C: 1.0
+    calibration_C: 1000.0
+    calibration_folds: 3
+  bank:
+    qubits: 8
+    layers: 2
+    feature_budget: 128
+  graph:
+    times: [0.25, 0.5, 1.0, 2.0]
+  reranking:
+    bases: [teacher, residual_rbf]
+    shortlist: 300
+    weights: [0.0, 0.1, 0.25, 0.5]
+  portfolio:
+    bases: [teacher, residual_rbf]
+    budgets: [50, 100]
+    diversity_weights: [0.0, 0.05, 0.2]
+    swap_size: 6
+    annealing_steps: 1000
+    qaoa:
+      layers: 1
+      gammas: [0.4, 1.2]
+      betas: [0.2, 0.6]
+      shots: 1024

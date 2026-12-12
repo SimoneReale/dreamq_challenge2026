@@ -1,0 +1,19 @@
+# Focused follow-up. Compression levels are ablations, not an outer-test selector.
+base_config: quantum_experiments_v3.yaml
+output_dir: artifacts/quantum_experiments_v3
+embedding:
+  input: embeddings/embedding.pkl
+  trusted_sha256: 08e04739dedfb8827d527c7f8e9ee824568d1ff8d9e50c0b1d9c1737d29506c7
+jobs:
+  - name: morgan_full
+    input: {kind: morgan, compression: none, components: 2048}
+  - name: morgan_svd16
+    input: {kind: morgan, compression: svd, components: 16}
+  - name: morgan_svd64
+    input: {kind: morgan, compression: svd, components: 64}
+  - name: clamp_full
+    input: {kind: clamp, compression: none, components: 768}
+  - name: clamp_pca8
+    input: {kind: clamp, compression: pca, components: 8}
+  - name: clamp_pca32
+    input: {kind: clamp, compression: pca, components: 32}

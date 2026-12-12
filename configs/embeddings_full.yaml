@@ -1,0 +1,16 @@
+extends: embeddings_screening.yaml
+embeddings:
+  stage: full
+  outer_repetitions: [0, 1, 2]
+  # Predeclared provisional shortlist: freeze/record any edits before evaluation.
+  # Descriptors_030 is excluded until upstream selection provenance is known.
+  enabled: [M0, M14, ECFP4_LR, ECFP4_SVM, FCFP4_LR, FCFP4_SVM,
+    USRCAT_LR, USRCAT_SVM, PMATCH_LR, PMATCH_SVM,
+    ECFP4_FCFP4_LR, ECFP4_FCFP4_SVM, K1, K2, K3, LF]
+  C: [0.1, 1.0]
+  positive_weight: [10]
+  gamma_factors: [0.5, 1.0]
+  late_candidates: [ECFP4_LR, FCFP4_LR, USRCAT_LR, PMATCH_LR,
+    ECFP4_FCFP4_SVM, K1, K2, K3]
+cv:
+  bootstrap_samples: 1000

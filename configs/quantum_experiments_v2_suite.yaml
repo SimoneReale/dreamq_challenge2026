@@ -1,0 +1,23 @@
+# Fixed exploratory matrix: all methods and representations are reported.
+base_config: quantum_experiments_v2.yaml
+output_dir: artifacts/quantum_experiments_v2
+embedding:
+  input: embeddings/embedding.pkl
+  trusted_sha256: 08e04739dedfb8827d527c7f8e9ee824568d1ff8d9e50c0b1d9c1737d29506c7
+jobs:
+  - name: clamp_pca8_corrected
+    input: {kind: clamp, compression: pca, components: 8}
+  - name: morgan_svd16
+    input: {kind: morgan, compression: svd, components: 16}
+  - name: pharm_svd16
+    input: {kind: pharm2d, compression: svd, components: 16, pharm2d_bits: 2048}
+  - name: extended_full49
+    input: {kind: extended, compression: none, components: 49}
+  - name: pmatch_pca16
+    input: {kind: embedding, name: PMATCH, compression: pca, components: 16}
+  - name: electro_full15
+    input: {kind: embedding, name: ELECTRO, compression: none, components: 15}
+  - name: usrcat_pca16
+    input: {kind: embedding, name: USRCAT, compression: pca, components: 16}
+  - name: spectral_pca16
+    input: {kind: embedding, name: SPECTRAL, compression: pca, components: 16}

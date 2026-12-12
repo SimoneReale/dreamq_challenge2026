@@ -1,0 +1,20 @@
+{
+  "recipe": "c10_erg_30_15",
+  "weights": [
+    0.55,
+    0.3,
+    0.15
+  ],
+  "exploratory": true,
+  "created_at": "2026-12-09T21:03:48+01:00",
+  "training_rows": 6580,
+  "variant": "c10_erg_30_15",
+  "seeds": [
+    2055,
+    2056,
+    2057,
+    2058,
+    2059
+  ],
+  "ranking": "mean logits across available fully refitted seed members; deterministic CatalogID ties"
+}

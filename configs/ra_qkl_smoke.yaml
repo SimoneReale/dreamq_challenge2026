@@ -1,0 +1,24 @@
+extends: ra_qkl_default.yaml
+artifact_dir: artifacts/ra_qkl/smoke
+threads: 1
+cv:
+  folds: 2
+  inner_folds: 2
+  bootstrap_samples: 10
+ra_qkl:
+  synthetic: true
+  teacher_folds: 2
+  calibration_folds: 2
+  meta_splits: 1
+  landmarks: 4
+  max_inner_samples: 32
+  max_meta_samples: 32
+  qubits: 3
+  layers: 1
+  alignment_steps: 3
+  alignment_batch_size: 8
+  bilevel_steps: 3
+  inner_steps: 3
+  refit_steps: 15
+  patience: 3
+  bootstrap_samples: 10

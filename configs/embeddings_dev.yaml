@@ -1,0 +1,24 @@
+extends: embeddings_screening.yaml
+embeddings:
+  stage: dev
+  reuse_original_folds: false
+  outer_repetitions: [0]
+  enabled: [M0, M14, ECFP4_LR, FCFP4_LR, USRCAT_LR, ECFP4_FCFP4_SVM, K1, K3, LF]
+  C: [0.1]
+  positive_weight: [1]
+  gamma_factors: [1.0]
+  alphas: [0.5]
+  triple_weights: [[0.5, 0.25, 0.25]]
+  late_candidates: [FCFP4_LR, USRCAT_LR, K1, K3]
+  late_alphas: [0.0, 0.5, 1.0]
+cv:
+  folds: 2
+  repetitions: 1
+  inner_folds: 2
+  bootstrap_samples: 10
+models:
+  C: [0.1]
+  positive_weight: [1]
+zoo:
+  grids:
+    M14: {C: [1.0], positive_weight: [1]}

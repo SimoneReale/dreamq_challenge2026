@@ -1,0 +1,37 @@
+# Predeclared exploratory suite. No job is chosen using outer-test scores.
+base_config: ra_qkl_improved.yaml
+output_dir: artifacts/ra_qkl/overnight
+smoke_output_dir: artifacts/ra_qkl/overnight_smoke
+real_smoke_output_dir: artifacts/ra_qkl/overnight_real_smoke
+device: auto
+threads: 2
+bootstrap_samples: 1000
+seeds: [2035, 2036]
+strategies: [stratified, scaffold]
+embedding:
+  input: embeddings/embedding.pkl
+  trusted_sha256: 08e04739dedfb8827d527c7f8e9ee824568d1ff8d9e50c0b1d9c1737d29506c7
+training:
+  alignment_steps: 20
+  bilevel_steps: 15
+  bilevel_min_steps: 5
+  bilevel_selection_metric: AP
+  bilevel_ap_min_delta: 0.0001
+  bilevel_theta_regularization: 0.001
+  patience: 6
+  inner_steps: 6
+  refit_steps: 20
+  resume: true
+jobs:
+  - {name: extended_full, kind: extended, compression: none, models: [M0, M1], group: core}
+  - {name: pharm_full, kind: pharm2d, compression: none, models: [M0, M1], group: core}
+  - {name: pharm_svd8, kind: pharm2d, compression: svd, models: [M0, M1, M2, M3, M4, M5, M6], group: core}
+  - {name: extended_pca8, kind: extended, compression: pca, models: [M0, M1, M2, M4], group: core}
+  - {name: compact_reference, kind: compact, compression: none, models: [M0, M1, M2, M4], group: core}
+  - {name: clamp_full, kind: clamp, compression: none, models: [M0, M1], group: exploratory, optional: true}
+  - {name: clamp_pca8, kind: clamp, compression: pca, models: [M0, M1, M2, M4], group: exploratory, optional: true}
+  - {name: pharm_rank, kind: pharm2d, compression: svd, models: [M0, M4], group: optimization, overrides: {ranking_weight: 0.05}}
+  - {name: pharm_strong_anchor, kind: pharm2d, compression: svd, models: [M0, M4], group: optimization, overrides: {bilevel_theta_regularization: 0.01}}
+  - {name: extended_rank, kind: extended, compression: pca, models: [M0, M4], group: optimization, overrides: {ranking_weight: 0.05}}
+  - {name: pharm_seed2, kind: pharm2d, compression: svd, models: [M0, M1, M2, M4], group: stability, seed_index: 1}
+  - {name: extended_seed2, kind: extended, compression: pca, models: [M0, M1, M2, M4], group: stability, seed_index: 1}

@@ -1,0 +1,28 @@
+{
+  "state": "passed",
+  "members": [
+    {
+      "seed": 2055,
+      "max_correction_error": 0.0
+    },
+    {
+      "seed": 2056,
+      "max_correction_error": 0.0
+    },
+    {
+      "seed": 2057,
+      "max_correction_error": 0.0
+    },
+    {
+      "seed": 2058,
+      "max_correction_error": 0.0
+    },
+    {
+      "seed": 2059,
+      "max_correction_error": 0.0
+    }
+  ],
+  "device": "cuda:0",
+  "tolerance": 1e-08,
+  "scope": "Atom Pair head refitted from saved OOF QFE models; QFE models themselves not retrained"
+}

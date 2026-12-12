@@ -1,0 +1,20 @@
+extends: residual_branches.yaml
+artifact_dir: artifacts/branches_overnight
+overnight:
+  source_dir: artifacts/residual_branches
+  hours: 12.0
+  minimum_disk_gib: 3.0
+  minimum_ram_gib: 5.0
+  seeds: [2055, 2056, 2057, 2058, 2059]
+  penalties: [0.003, 0.01, 0.1, 1.0]
+  scales: [0.0, 0.05, 0.1, 0.25, 0.5, 1.0, 2.0]
+  ensemble_ap_scales: [0.0, 0.25, 0.5, 1.0]
+  ensemble_new_scales: [0.0, 0.1, 0.25, 0.5, 1.0]
+  ensemble_ap_penalty: 0.01
+  overall_ap_tolerance: 0.01
+  family_probe: true
+  family_recipes: [ap_wide, ap_mask_balanced, feature_morgan_balanced, erg_balanced, physchem_xgb_balanced, feature_morgan_qfe8_balanced]
+marco:
+  alignment_samples: 128
+  diagnostic_samples: 32
+  quantum_block_size: 128
